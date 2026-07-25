@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar Basic Front-End Development</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --accent-html: #e34c26;
+      --accent-css: #264de4;
+      --accent-js: #f7df1e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid #334155;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .card.html { border-top: 4px solid var(--accent-html); }
+    .card.css { border-top: 4px solid var(--accent-css); }
+    .card.js { border-top: 4px solid var(--accent-js); }
+
+    .card h2 {
+      margin-bottom: 0.8rem;
+    }
+
+    .interactive-section {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 2rem;
+      border: 1px solid #334155;
+    }
+
+    .interactive-section h2 {
+      margin-bottom: 1rem;
+      color: #38bdf8;
+    }
+
+    .demo-btn {
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 1rem;
+    }
+
+    .demo-btn:hover {
+      opacity: 0.9;
+    }
+
+    #output {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background-color: #090d16;
+      border-radius: 8px;
+      font-family: monospace;
+      color: #4ade80;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🚀 Belajar Front-End Development</h1>
+      <p>Panduan Praktis dari Nol: HTML, CSS, dan JavaScript</p>
+    </header>
+
+    <div class="cards-grid">
+      <div class="card html">
+        <h2>1. HTML5</h2>
+        <p><strong>Struktur Web</strong></p>
+        <p>Memberikan fondasi dan susunan elemen seperti teks, gambar, form, dan tombol.</p>
+      </div>
+
+      <div class="card css">
+        <h2>2. CSS3</h2>
+        <p><strong>Tampilan & Gaya</strong></p>
+        <p>Mengatur tata letak (layout), warna, font, animasi, serta keindahan visual web.</p>
+      </div>
+
+      <div class="card js">
+        <h2>3. JavaScript</h2>
+        <p><strong>Logika & Interaksi</strong></p>
+        <p>Membuat halaman web hidup dan interaktif saat diakses pengguna.</p>
+      </div>
+    </div>
+
+    <div class="interactive-section">
+      <h2>Latihan Pertama Interaktif</h2>
+      <p>Klik tombol di bawah untuk mencoba interaksi pertama menggunakan JavaScript!</p>
+      
+      <button class="demo-btn" id="clickBtn">Klik Saya!</button>
+      
+      <div id="output">Status: Menunggu klik tombol...</div>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    const button = document.getElementById('clickBtn');
+    const output = document.getElementById('output');
+
+    button.addEventListener('click', () => {
+      count++;
+      output.textContent = `Hebat! Anda telah mengklik tombol ini sebanyak ${count} kali! 🎉`;
+    });
+  </script>
+</body>
+</html>
