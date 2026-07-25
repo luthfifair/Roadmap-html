@@ -1,85 +1,242 @@
 <!-- ========================================================================== -->
-<!-- KODE HTML: STRUKTUR DASAR (Kerangka Halaman Web)                          -->
+<!-- INDEX.HTML: INTERACTIVE FRONT-END LEARNING ROADMAP WEB APPLICATION          -->
 <!-- ========================================================================== -->
-
-<!-- Perintah wajib: Memberi tahu browser bahwa ini file HTML5 -->
 <!DOCTYPE html>
-
-<!-- Tag utama pembungkus seluruh isi web (Bahasa Indonesia) -->
 <html lang="id">
-
-<!-- HEAD: Bagian belakang layar (Judul tab, Font, & Pemanggilan CSS) -->
 <head>
-  <!-- Agar semua huruf & emoji bisa muncul dengan benar -->
+  <!-- Informasi Metadata & Pengodean karakter UTF-8 -->
   <meta charset="UTF-8">
-  
-  <!-- Agar tampilan web menyesuaikan ukuran layar HP & Laptop (Responsif) -->
+  <!-- Pengaturan viewport agar tampilan responsif di HP & Komputer -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Judul yang muncul di Tab Browser -->
-  <title>Belajar Basic Front-End Development</title>
-  
-  <!-- Panggil file desain CSS (style.css) -->
+  <!-- Judul halaman web pada tab browser -->
+  <title>Roadmap & Interactive Web Belajar Front-End</title>
+  <!-- Menghubungkan ke file CSS utama (style.css) -->
   <link rel="stylesheet" href="style.css">
 </head>
-
-<!-- BODY: Bagian utama yang tampil di layar komputer/HP -->
 <body>
 
-  <!-- Kontainer di tengah layar -->
+  <!-- NAVBAR: Navigasi Bagian Atas -->
+  <nav class="navbar">
+    <div class="logo">
+      <span>🚀</span> FrontEnd Learning Hub
+    </div>
+    <div class="nav-stats">
+      <div class="stat-badge">
+        <span>🏆 Progress:</span>
+        <strong id="completed-count">0/5 Modul</strong>
+      </div>
+    </div>
+  </nav>
+
+  <!-- KONTAINER UTAMA -->
   <div class="container">
-    
-    <!-- Header (Bagian judul paling atas) -->
-    <header>
-      <!-- Judul utama paling besar (Heading 1) -->
-      <h1>🚀 Belajar Front-End Development</h1>
-      
-      <!-- Sub-judul / penjelas pendek -->
-      <p>Panduan Praktis dari Nol: HTML, CSS, dan JavaScript</p>
+
+    <!-- HERO SECTION: Judul & Pengantar -->
+    <header class="hero">
+      <div class="hero-badge">✨ Interactive Learning App</div>
+      <h1>Kuasai <span>Front-End Development</span> Dari Nol</h1>
+      <p>Pelajari HTML, CSS, dan JavaScript secara praktis dengan roadmap interaktif, live code editor, dan kuis uji pemahaman.</p>
     </header>
 
-    <!-- Tempat menampung 3 kartu materi -->
-    <div class="cards-grid">
-      
-      <!-- Kartu 1: HTML5 -->
-      <div class="card html">
-        <h2>1. HTML5</h2>
-        <p><strong>Struktur Web</strong></p>
-        <p>Memberikan fondasi dan susunan elemen seperti teks, gambar, form, dan tombol.</p>
+    <!-- PROGRESS BAR CARD -->
+    <div class="progress-card">
+      <div class="progress-header">
+        <span>Progres Belajar Anda</span>
+        <span id="progress-text">0% Selesai</span>
       </div>
-
-      <!-- Kartu 2: CSS3 -->
-      <div class="card css">
-        <h2>2. CSS3</h2>
-        <p><strong>Tampilan & Gaya</strong></p>
-        <p>Mengatur tata letak (layout), warna, font, animasi, serta keindahan visual web.</p>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
       </div>
-
-      <!-- Kartu 3: JavaScript -->
-      <div class="card js">
-        <h2>3. JavaScript</h2>
-        <p><strong>Logika & Interaksi</strong></p>
-        <p>Membuat halaman web hidup dan interaktif saat diakses pengguna.</p>
-      </div>
-      
     </div>
 
-    <!-- Kotak area latihan interaktif -->
-    <div class="interactive-section">
-      <h2>Latihan Pertama Interaktif</h2>
-      <p>Klik tombol di bawah untuk mencoba interaksi pertama menggunakan JavaScript!</p>
-
-      <!-- Tombol klik (ID 'clickBtn' dipakai oleh JavaScript) -->
-      <button class="demo-btn" id="clickBtn">Klik Saya!</button>
-
-      <!-- Kotak hasil hitungan (ID 'output' dipakai oleh JavaScript) -->
-      <div id="output">Status: Menunggu klik tombol...</div>
+    <!-- TAB NAVIGATION: Menu Pilihan Fitur Web -->
+    <div class="tab-navigation">
+      <button class="tab-btn active" data-tab="roadmap">
+        🗺️ Roadmap Belajar
+      </button>
+      <button class="tab-btn" data-tab="playground">
+        ⚡ Live Code Editor
+      </button>
+      <button class="tab-btn" data-tab="quiz">
+        🎯 Kuis Interaktif
+      </button>
     </div>
-    
+
+    <!-- TAB 1: ROADMAP BELAJAR MODUL -->
+    <div class="tab-content active" id="roadmap">
+      <div class="roadmap-grid">
+
+        <!-- MODUL 1: HTML5 -->
+        <div class="roadmap-card">
+          <div>
+            <span class="card-tag tag-html">Langkah 1 • Pondasi Web</span>
+            <h2 class="card-title">HTML5 Dasar</h2>
+            <p class="card-desc">Membuat struktur kerangka halaman web menggunakan tag, heading, teks, gambar, form, dan tombol.</p>
+            <ul class="checklist">
+              <li>Tag Dasar (h1-h6, p, div, span)</li>
+              <li>Elemen Gambar & Link (img, a)</li>
+              <li>Form & Input Pengguna (form, input, button)</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-action" onclick="openModal('html')">Lihat Kode</button>
+            <button class="btn-action btn-check">Tandai Selesai</button>
+          </div>
+        </div>
+
+        <!-- MODUL 2: CSS3 -->
+        <div class="roadmap-card">
+          <div>
+            <span class="card-tag tag-css">Langkah 2 • Desain & Visual</span>
+            <h2 class="card-title">CSS3 & Styling</h2>
+            <p class="card-desc">Mengubah tampilan web dengan warna, font, margin, padding, animasi, serta layout Flexbox & Grid.</p>
+            <ul class="checklist">
+              <li>Warna & Typography (color, font-family)</li>
+              <li>Box Model (margin, padding, border)</li>
+              <li>Layout Modern (Flexbox & CSS Grid)</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-action" onclick="openModal('css')">Lihat Kode</button>
+            <button class="btn-action btn-check">Tandai Selesai</button>
+          </div>
+        </div>
+
+        <!-- MODUL 3: JAVASCRIPT -->
+        <div class="roadmap-card">
+          <div>
+            <span class="card-tag tag-js">Langkah 3 • Logika & Interaksi</span>
+            <h2 class="card-title">JavaScript Dasar</h2>
+            <p class="card-desc">Membuat web menjadi hidup dan interaktif dengan variabel, fungsi, event listener, dan manipulasi DOM.</p>
+            <ul class="checklist">
+              <li>Variabel & Tipe Data (let, const)</li>
+              <li>Fungsi & Arrow Function (() => {})</li>
+              <li>Manipulasi DOM & Event Listener</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-action" onclick="openModal('js')">Lihat Kode</button>
+            <button class="btn-action btn-check">Tandai Selesai</button>
+          </div>
+        </div>
+
+        <!-- MODUL 4: RESPONSIVE WEB DESIGN -->
+        <div class="roadmap-card">
+          <div>
+            <span class="card-tag tag-css">Langkah 4 • Tampilan HP & Laptop</span>
+            <h2 class="card-title">Responsive Design</h2>
+            <p class="card-desc">Memastikan web terlihat sempurna dan nyaman saat dibuka di smartphone, tablet, maupun layar desktop.</p>
+            <ul class="checklist">
+              <li>Media Queries (@media screen)</li>
+              <li>Fluid Layout & Units (rem, em, %)</li>
+              <li>Mobile-First Approach</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-action" onclick="openModal('css')">Lihat Kode</button>
+            <button class="btn-action btn-check">Tandai Selesai</button>
+          </div>
+        </div>
+
+        <!-- MODUL 5: GIT & GITHUB -->
+        <div class="roadmap-card">
+          <div>
+            <span class="card-tag tag-html">Langkah 5 • Version Control</span>
+            <h2 class="card-title">Git & GitHub</h2>
+            <p class="card-desc">Menyimpan riwayat kode, berkolaborasi dengan tim, dan mempublikasikan web Anda secara online.</p>
+            <ul class="checklist">
+              <li>Perintah Dasar (git init, add, commit)</li>
+              <li>Remote Repository & Branch (git push, pull)</li>
+              <li>Deploy ke GitHub Pages</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button class="btn-action" onclick="openModal('html')">Lihat Kode</button>
+            <button class="btn-action btn-check">Tandai Selesai</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: LIVE CODE PLAYGROUND / MINI EDITOR -->
+    <div class="tab-content" id="playground">
+      <div class="playground-container">
+        
+        <!-- KOTAK EDITOR KODE -->
+        <div class="editor-box">
+          <div class="box-header">
+            <span>💻 HTML & CSS Editor</span>
+            <small>Ketik kode di sini untuk melihat hasilnya langsung</small>
+          </div>
+          <textarea class="code-textarea" id="html-code" placeholder="Tulis HTML di sini..."><div class="card">
+  <h2>Halo Belajar HTML! 🚀</h2>
+  <p>Coba ubah teks ini di editor untuk melihat hasilnya secara langsung!</p>
+  <button onclick="alert('Tombol berhasil diklik!')">Klik Saya</button>
+</div></textarea>
+          <textarea class="code-textarea" id="css-code" style="border-top: 1px solid var(--border-color);" placeholder="Tulis CSS di sini...">.card {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  font-family: sans-serif;
+  text-align: center;
+}
+button {
+  background: #38bdf8;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}</textarea>
+        </div>
+
+        <!-- KOTAK PREVIEW HASIL REAL-TIME -->
+        <div class="preview-box">
+          <div class="box-header">
+            <span>🌐 Live Output Preview</span>
+            <small>Hasil Render Otomatis</small>
+          </div>
+          <iframe id="preview-iframe" class="preview-iframe"></iframe>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: KUIS INTERAKTIF -->
+    <div class="tab-content" id="quiz">
+      <div class="quiz-card">
+        <div class="quiz-footer" style="margin-bottom: 1rem;">
+          <span style="font-weight: 600; color: var(--primary);">🎯 Uji Pemahaman Front-End</span>
+          <span id="quiz-score" style="font-weight: 700;">Skor: 0</span>
+        </div>
+        
+        <h3 class="quiz-question" id="quiz-question">Memuat pertanyaan...</h3>
+        
+        <div class="quiz-options" id="quiz-options">
+          <!-- Pilihan jawaban akan dibuat secara dinamis oleh JavaScript -->
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <!-- Panggil file logika JavaScript (script.js) -->
+  <!-- MODAL UNTUK MENAMPILKAN KODE -->
+  <div class="modal" id="code-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Contoh Kode</h3>
+        <button class="btn-action" onclick="closeModal()">Tutup ✕</button>
+      </div>
+      <div class="modal-body">
+        <pre><code id="modal-code-content">// Kode akan ditampilkan di sini</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menghubungkan ke file JavaScript utama (script.js) -->
   <script src="script.js"></script>
 </body>
-
 </html>

@@ -1,141 +1,510 @@
 /* ==========================================================================
-   KODE CSS: MENGATUR TAMPILAN & GAYA (Bikin Web Jadi Cantik)
+   STYLE.CSS: DESAIN UTAMA WEB INTERAKTIF BELAJAR FRONT-END DEVELOPMENT
    ========================================================================== */
 
-/* :root = Tempat menyimpan pilihan warna utama agar gampang dipakai berulang kali */
+/* Import font modern dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+/* Variable warna & sistem desain */
 :root {
-  --bg-color: #0f172a;      /* Warna background utama (gelap) */
-  --card-bg: #1e293b;       /* Warna latar belakang kotak/kartu */
-  --accent-html: #e34c26;   /* Warna khas HTML (oranye) */
-  --accent-css: #264de4;    /* Warna khas CSS (biru) */
-  --accent-js: #f7df1e;     /* Warna khas JavaScript (kuning) */
-  --text-main: #f8fafc;     /* Warna tulisan utama (putih) */
-  --text-muted: #94a3b8;    /* Warna tulisan sekunder (abu-abu) */
+  --bg-main: #090d16;
+  --bg-card: rgba(17, 24, 39, 0.7);
+  --bg-card-hover: rgba(31, 41, 55, 0.8);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(56, 189, 248, 0.3);
+  
+  --primary: #38bdf8;
+  --primary-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  --accent-html: #f97316;
+  --accent-css: #06b6d4;
+  --accent-js: #eab308;
+  --accent-success: #10b981;
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  
+  --shadow-main: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --glass-backdrop: blur(16px);
 }
 
-/* * = Aturan dasar untuk SEMUA elemen di dalam web */
+/* Reset CSS & Aturan Dasar */
 * {
-  box-sizing: border-box; /* Ukuran kotak dihitung rapi (termasuk jarak dalam & garis tepi) */
-  margin: 0;              /* Hapus jarak luar bawaan browser */
-  padding: 0;             /* Hapus jarak dalam bawaan browser */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Jenis gaya tulisan */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* body = Mengatur tampilan seluruh layar halaman web */
 body {
-  background-color: var(--bg-color); /* Warna latar belakang layar */
-  color: var(--text-main);           /* Warna utama tulisan */
-  line-height: 1.6;                  /* Jarak antar baris kalimat agar lega dibaca */
-  padding: 2rem 1rem;                /* Jarak dalam dari pinggir layar */
+  background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(129, 140, 248, 0.12) 0px, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding-bottom: 3rem;
 }
 
-/* .container = Pembungkus di tengah layar agar tulisan tidak terlalu melebar */
+/* Navbar Navigasi */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9, 13, 22, 0.8);
+  backdrop-filter: var(--glass-backdrop);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.stat-badge {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Layout Kontainer Utama */
 .container {
-  max-width: 900px; /* Lebar paling maksimal 900px */
-  margin: 0 auto;   /* Posisikan otomatis tepat di tengah layar */
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
 }
 
-/* header = Bagian judul paling atas */
-header {
-  text-align: center;  /* Tulisan dibuat rata tengah */
-  margin-bottom: 3rem; /* Jarak ke bagian di bawahnya */
+/* Hero Section */
+.hero {
+  text-align: center;
+  margin-bottom: 2.5rem;
 }
 
-/* header h1 = Judul paling besar */
-header h1 {
-  font-size: 2.5rem;                     /* Ukuran tulisan besar */
-  margin-bottom: 0.5rem;                /* Jarak bawah ke deskripsi */
-  background: linear-gradient(135deg, #38bdf8, #818cf8); /* Warna gradasi cantik */
-  -webkit-background-clip: text;        /* Potong warna gradasi mengikuti bentuk huruf */
-  -webkit-text-fill-color: transparent; /* Transparankan huruf agar warna gradasinya kelihatan */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
 }
 
-/* header p = Sub-judul / deskripsi di bawah judul besar */
-header p {
-  color: var(--text-muted); /* Warna abu-abu pudar */
-  font-size: 1.1rem;        /* Ukuran tulisan sedikit lebih besar */
+.hero h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
 }
 
-/* .cards-grid = Pembungkus kartu agar tersusun rapi samping-sampingan */
-.cards-grid {
-  display: grid;                                          /* Susun dalam bentuk petak/grid */
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Otomatis menyesuaikan layar HP & Laptop */
-  gap: 1.5rem;                                           /* Jarak antar kartu */
-  margin-bottom: 3rem;                                   /* Jarak ke bagian di bawahnya */
+.hero h1 span {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* .card = Bentuk kotak kartu */
-.card {
-  background-color: var(--card-bg);             /* Warna latar kartu */
-  border-radius: 12px;                          /* Bikin sudut kotak jadi melengkung halus */
-  padding: 1.5rem;                              /* Jarak dalam dari pinggiran kartu ke isi teks */
-  border: 1px solid #334155;                    /* Garis tepi tipis */
-  transition: transform 0.2s, box-shadow 0.2s; /* Efek gerakan halus saat kursor mengarah ke kartu */
+.hero p {
+  color: var(--text-muted);
+  font-size: 1.125rem;
+  max-width: 650px;
+  margin: 0 auto 2rem auto;
 }
 
-/* .card:hover = Efek saat kursor mouse diarahkan ke kartu */
-.card:hover {
-  transform: translateY(-5px);               /* Kartu sedikit terangkat ke atas */
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Munculkan bayangan melayang */
+/* Progress Bar Utama */
+.progress-card {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
 }
 
-/* Garis warna unik di bagian atas setiap kartu */
-.card.html {
-  border-top: 4px solid var(--accent-html); /* Garis atas warna oranye (HTML) */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
 }
 
-.card.css {
-  border-top: 4px solid var(--accent-css);  /* Garis atas warna biru (CSS) */
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-.card.js {
-  border-top: 4px solid var(--accent-js);   /* Garis atas warna kuning (JS) */
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary-gradient);
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out;
 }
 
-/* .card h2 = Judul di dalam kartu */
-.card h2 {
-  margin-bottom: 0.8rem; /* Jarak ke tulisan di bawahnya */
+/* Navigasi Tab (Roadmap, Playground, Quiz) */
+.tab-navigation {
+  display: flex;
+  gap: 0.75rem;
+  background: rgba(17, 24, 39, 0.5);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem;
 }
 
-/* .interactive-section = Kotak area latihan */
-.interactive-section {
-  background-color: var(--card-bg); /* Warna latar belakang */
-  border-radius: 12px;              /* Sudut melengkung */
-  padding: 2rem;                    /* Jarak dalam */
-  border: 1px solid #334155;        /* Garis tepi */
+.tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
-/* .interactive-section h2 = Judul latihan */
-.interactive-section h2 {
-  margin-bottom: 1rem; /* Jarak ke bawah */
-  color: #38bdf8;      /* Warna teks biru terang */
+.tab-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.03);
 }
 
-/* .demo-btn = Desain tombol klik */
-.demo-btn {
-  background: linear-gradient(135deg, #38bdf8, #3b82f6); /* Warna tombol gradasi biru */
-  color: white;                    /* Warna tulisan tombol (putih) */
-  border: none;                    /* Hapus garis pinggir bawaan tombol */
-  padding: 0.8rem 1.5rem;          /* Ukuran dalam tombol (atas-bawah & kiri-kanan) */
-  font-size: 1rem;                 /* Ukuran huruf */
-  font-weight: bold;               /* Tulisan tebal */
-  border-radius: 8px;              /* Sudut tombol melengkung */
-  cursor: pointer;                 /* Ubah kursor jadi ikon tangan penunjuk saat di atas tombol */
-  transition: opacity 0.2s;        /* Animasi warna saat disentuh kursor */
-  margin-top: 1rem;                /* Jarak ke atas */
+.tab-btn.active {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
 }
 
-/* .demo-btn:hover = Saat tombol disentuh kursor */
-.demo-btn:hover {
-  opacity: 0.9; /* Tombol sedikit redup menandakan sedang disentuh */
+/* Konten Tab */
+.tab-content {
+  display: none;
 }
 
-/* #output = Kotak hijau tempat menampilkan hasil klik tombol */
-#output {
-  margin-top: 1.5rem;        /* Jarak ke atas dari tombol */
-  padding: 1rem;             /* Jarak dalam kotak */
-  background-color: #090d16; /* Warna latar belakang hitam/gelap */
-  border-radius: 8px;        /* Sudut melengkung */
-  font-family: monospace;    /* Font gaya terminal/komputer */
-  color: #4ade80;            /* Warna teks hijau terang */
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tab 1: Roadmap Cards Grid */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.roadmap-card {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.roadmap-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-main);
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.tag-html { background: rgba(249, 115, 22, 0.15); color: var(--accent-html); }
+.tag-css { background: rgba(6, 182, 212, 0.15); color: var(--accent-css); }
+.tag-js { background: rgba(234, 179, 8, 0.15); color: var(--accent-js); }
+
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.card-desc {
+  color: var(--text-muted);
+  font-size: 0.925rem;
+  margin-bottom: 1.25rem;
+}
+
+.checklist {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.checklist li {
+  font-size: 0.875rem;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checklist li::before {
+  content: "✓";
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-action {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-check {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-success);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.btn-check.completed {
+  background: var(--accent-success);
+  color: white;
+}
+
+/* Tab 2: Playground Live Editor */
+.playground-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  height: 600px;
+}
+
+@media (max-width: 850px) {
+  .playground-container {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+.editor-box, .preview-box {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.box-header {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.code-textarea {
+  flex: 1;
+  background: #060911;
+  color: #f8fafc;
+  border: none;
+  padding: 1rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+}
+
+.preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: white;
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+/* Tab 3: Interactive Quiz */
+.quiz-card {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.quiz-question {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.quiz-option-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quiz-option-btn:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: var(--primary);
+}
+
+.quiz-option-btn.correct {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: var(--accent-success);
+  color: var(--accent-success);
+}
+
+.quiz-option-btn.wrong {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.quiz-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Modal Code Viewer */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #0f172a;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 650px;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 1.5rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.modal-body pre {
+  background: #060911;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.875rem;
+  color: #38bdf8;
+  overflow-x: auto;
 }
