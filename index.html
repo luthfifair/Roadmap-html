@@ -1,182 +1,97 @@
+<!-- ========================================================================== -->
+<!-- FILE HTML: STRUKTUR DASAR DAN ELEMEN TAMPILAN HALAMAN WEB                  -->
+<!-- ========================================================================== -->
+
+<!-- <!DOCTYPE html> memberi tahu browser bahwa dokumen ini menggunakan standar HTML5 terbaru -->
 <!DOCTYPE html>
+
+<!-- Tag pembuka <html> mendefinisikan seluruh dokumen HTML dengan atribut bahasa Indonesia (lang="id") -->
 <html lang="id">
 
+<!-- Bagian <head> berisi informasi teknis (metadata), judul tab, dan pranala ke file luar (seperti CSS) -->
 <head>
+  <!-- <meta charset="UTF-8"> mengatur pengodean karakter agar dapat menampilkan berbagai simbol dan teks umum -->
   <meta charset="UTF-8">
+  
+  <!-- <meta name="viewport"> membuat tampilan web menjadi responsif dan rapi saat dibuka di HP, tablet, maupun laptop -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- <title> menentukan judul halaman yang muncul pada tab di browser Anda -->
   <title>Belajar Basic Front-End Development</title>
-  <style>
-    :root {
-      --bg-color: #0f172a;
-      --card-bg: #1e293b;
-      --accent-html: #e34c26;
-      --accent-css: #264de4;
-      --accent-js: #f7df1e;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      border-radius: 12px;
-      padding: 1.5rem;
-      border: 1px solid #334155;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .card.html {
-      border-top: 4px solid var(--accent-html);
-    }
-
-    .card.css {
-      border-top: 4px solid var(--accent-css);
-    }
-
-    .card.js {
-      border-top: 4px solid var(--accent-js);
-    }
-
-    .card h2 {
-      margin-bottom: 0.8rem;
-    }
-
-    .interactive-section {
-      background-color: var(--card-bg);
-      border-radius: 12px;
-      padding: 2rem;
-      border: 1px solid #334155;
-    }
-
-    .interactive-section h2 {
-      margin-bottom: 1rem;
-      color: #38bdf8;
-    }
-
-    .demo-btn {
-      background: linear-gradient(135deg, #38bdf8, #3b82f6);
-      color: white;
-      border: none;
-      padding: 0.8rem 1.5rem;
-      font-size: 1rem;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-      margin-top: 1rem;
-    }
-
-    .demo-btn:hover {
-      opacity: 0.9;
-    }
-
-    #output {
-      margin-top: 1.5rem;
-      padding: 1rem;
-      background-color: #090d16;
-      border-radius: 8px;
-      font-family: monospace;
-      color: #4ade80;
-    }
-  </style>
+  
+  <!-- <link rel="stylesheet"> menghubungkan file HTML ini dengan file desain CSS luar yaitu 'style.css' -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
+<!-- Bagian <body> berisi seluruh elemen visual yang terlihat oleh pengguna di dalam layar browser -->
 <body>
 
+  <!-- Tag <div> dengan class "container" berfungsi membungkus seluruh konten agar posisinya berada di tengah layar -->
   <div class="container">
+    
+    <!-- Tag <header> menandai bagian kepala/judul paling atas pada halaman web -->
     <header>
+      <!-- Tag <h1> adalah Judul Utama (Heading Level 1) yang paling penting pada halaman -->
       <h1>🚀 Belajar Front-End Development</h1>
+      
+      <!-- Tag <p> digunakan untuk membuat teks paragraf deskripsi/penjelas -->
       <p>Panduan Praktis dari Nol: HTML, CSS, dan JavaScript</p>
     </header>
 
+    <!-- Tag <div> dengan class "cards-grid" berfungsi mengatur tata letak kartu-kartu materi menggunakan CSS Grid -->
     <div class="cards-grid">
+      
+      <!-- Kartu Materi 1: HTML5 (menggunakan gabungan class "card" dan "html" untuk warna oranye) -->
       <div class="card html">
-        <h2>1. HTML51111</h2>
+        <!-- Judul kartu level 2 -->
+        <h2>1. HTML5</h2>
+        <!-- Tag <strong> digunakan untuk menebalkan teks kata/frasa penting -->
         <p><strong>Struktur Web</strong></p>
+        <!-- Teks penjelas fungsi HTML -->
         <p>Memberikan fondasi dan susunan elemen seperti teks, gambar, form, dan tombol.</p>
       </div>
 
+      <!-- Kartu Materi 2: CSS3 (menggunakan gabungan class "card" dan "css" untuk warna biru) -->
       <div class="card css">
+        <!-- Judul kartu level 2 -->
         <h2>2. CSS3</h2>
+        <!-- Teks tebal penjelas fokus CSS -->
         <p><strong>Tampilan & Gaya</strong></p>
+        <!-- Teks penjelas fungsi CSS -->
         <p>Mengatur tata letak (layout), warna, font, animasi, serta keindahan visual web.</p>
       </div>
 
+      <!-- Kartu Materi 3: JavaScript (menggunakan gabungan class "card" dan "js" untuk warna kuning) -->
       <div class="card js">
+        <!-- Judul kartu level 2 -->
         <h2>3. JavaScript</h2>
+        <!-- Teks tebal penjelas fokus JavaScript -->
         <p><strong>Logika & Interaksi</strong></p>
+        <!-- Teks penjelas fungsi JavaScript -->
         <p>Membuat halaman web hidup dan interaktif saat diakses pengguna.</p>
       </div>
+      
     </div>
 
+    <!-- Tag <div> dengan class "interactive-section" merupakan area latihan interaktif tombol JS -->
     <div class="interactive-section">
+      <!-- Judul seksi interaktif -->
       <h2>Latihan Pertama Interaktif</h2>
+      <!-- Paragraf instruksi untuk pengguna -->
       <p>Klik tombol di bawah untuk mencoba interaksi pertama menggunakan JavaScript!</p>
 
+      <!-- Tag <button> membuat tombol yang bisa diklik. id="clickBtn" digunakan oleh JS untuk mendeteksi klik -->
       <button class="demo-btn" id="clickBtn">Klik Saya!</button>
 
+      <!-- Tag <div> dengan id="output" berfungsi sebagai tempat menampilkan hasil hitungan klik dari JS -->
       <div id="output">Status: Menunggu klik tombol...</div>
     </div>
+    
   </div>
 
-  <script>
-    let count = 0;
-    const button = document.getElementById('clickBtn');
-    const output = document.getElementById('output');
-
-    button.addEventListener('click', () => {
-      count++;
-      output.textContent = `Hebat! Anda telah mengklik tombol ini sebanyak ${count} kali! 🎉`;
-    });
-  </script>
+  <!-- Tag <script> menghubungkan file HTML ini dengan file logika JavaScript luar yaitu 'script.js' -->
+  <script src="script.js"></script>
 </body>
 
+<!-- Tag penutup seluruh dokumen </html> -->
 </html>
