@@ -1,97 +1,85 @@
 <!-- ========================================================================== -->
-<!-- FILE HTML: STRUKTUR DASAR DAN ELEMEN TAMPILAN HALAMAN WEB                  -->
+<!-- KODE HTML: STRUKTUR DASAR (Kerangka Halaman Web)                          -->
 <!-- ========================================================================== -->
 
-<!-- <!DOCTYPE html> memberi tahu browser bahwa dokumen ini menggunakan standar HTML5 terbaru -->
+<!-- Perintah wajib: Memberi tahu browser bahwa ini file HTML5 -->
 <!DOCTYPE html>
 
-<!-- Tag pembuka <html> mendefinisikan seluruh dokumen HTML dengan atribut bahasa Indonesia (lang="id") -->
+<!-- Tag utama pembungkus seluruh isi web (Bahasa Indonesia) -->
 <html lang="id">
 
-<!-- Bagian <head> berisi informasi teknis (metadata), judul tab, dan pranala ke file luar (seperti CSS) -->
+<!-- HEAD: Bagian belakang layar (Judul tab, Font, & Pemanggilan CSS) -->
 <head>
-  <!-- <meta charset="UTF-8"> mengatur pengodean karakter agar dapat menampilkan berbagai simbol dan teks umum -->
+  <!-- Agar semua huruf & emoji bisa muncul dengan benar -->
   <meta charset="UTF-8">
   
-  <!-- <meta name="viewport"> membuat tampilan web menjadi responsif dan rapi saat dibuka di HP, tablet, maupun laptop -->
+  <!-- Agar tampilan web menyesuaikan ukuran layar HP & Laptop (Responsif) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- <title> menentukan judul halaman yang muncul pada tab di browser Anda -->
+  <!-- Judul yang muncul di Tab Browser -->
   <title>Belajar Basic Front-End Development</title>
   
-  <!-- <link rel="stylesheet"> menghubungkan file HTML ini dengan file desain CSS luar yaitu 'style.css' -->
+  <!-- Panggil file desain CSS (style.css) -->
   <link rel="stylesheet" href="style.css">
 </head>
 
-<!-- Bagian <body> berisi seluruh elemen visual yang terlihat oleh pengguna di dalam layar browser -->
+<!-- BODY: Bagian utama yang tampil di layar komputer/HP -->
 <body>
 
-  <!-- Tag <div> dengan class "container" berfungsi membungkus seluruh konten agar posisinya berada di tengah layar -->
+  <!-- Kontainer di tengah layar -->
   <div class="container">
     
-    <!-- Tag <header> menandai bagian kepala/judul paling atas pada halaman web -->
+    <!-- Header (Bagian judul paling atas) -->
     <header>
-      <!-- Tag <h1> adalah Judul Utama (Heading Level 1) yang paling penting pada halaman -->
+      <!-- Judul utama paling besar (Heading 1) -->
       <h1>🚀 Belajar Front-End Development</h1>
       
-      <!-- Tag <p> digunakan untuk membuat teks paragraf deskripsi/penjelas -->
+      <!-- Sub-judul / penjelas pendek -->
       <p>Panduan Praktis dari Nol: HTML, CSS, dan JavaScript</p>
     </header>
 
-    <!-- Tag <div> dengan class "cards-grid" berfungsi mengatur tata letak kartu-kartu materi menggunakan CSS Grid -->
+    <!-- Tempat menampung 3 kartu materi -->
     <div class="cards-grid">
       
-      <!-- Kartu Materi 1: HTML5 (menggunakan gabungan class "card" dan "html" untuk warna oranye) -->
+      <!-- Kartu 1: HTML5 -->
       <div class="card html">
-        <!-- Judul kartu level 2 -->
         <h2>1. HTML5</h2>
-        <!-- Tag <strong> digunakan untuk menebalkan teks kata/frasa penting -->
         <p><strong>Struktur Web</strong></p>
-        <!-- Teks penjelas fungsi HTML -->
         <p>Memberikan fondasi dan susunan elemen seperti teks, gambar, form, dan tombol.</p>
       </div>
 
-      <!-- Kartu Materi 2: CSS3 (menggunakan gabungan class "card" dan "css" untuk warna biru) -->
+      <!-- Kartu 2: CSS3 -->
       <div class="card css">
-        <!-- Judul kartu level 2 -->
         <h2>2. CSS3</h2>
-        <!-- Teks tebal penjelas fokus CSS -->
         <p><strong>Tampilan & Gaya</strong></p>
-        <!-- Teks penjelas fungsi CSS -->
         <p>Mengatur tata letak (layout), warna, font, animasi, serta keindahan visual web.</p>
       </div>
 
-      <!-- Kartu Materi 3: JavaScript (menggunakan gabungan class "card" dan "js" untuk warna kuning) -->
+      <!-- Kartu 3: JavaScript -->
       <div class="card js">
-        <!-- Judul kartu level 2 -->
         <h2>3. JavaScript</h2>
-        <!-- Teks tebal penjelas fokus JavaScript -->
         <p><strong>Logika & Interaksi</strong></p>
-        <!-- Teks penjelas fungsi JavaScript -->
         <p>Membuat halaman web hidup dan interaktif saat diakses pengguna.</p>
       </div>
       
     </div>
 
-    <!-- Tag <div> dengan class "interactive-section" merupakan area latihan interaktif tombol JS -->
+    <!-- Kotak area latihan interaktif -->
     <div class="interactive-section">
-      <!-- Judul seksi interaktif -->
       <h2>Latihan Pertama Interaktif</h2>
-      <!-- Paragraf instruksi untuk pengguna -->
       <p>Klik tombol di bawah untuk mencoba interaksi pertama menggunakan JavaScript!</p>
 
-      <!-- Tag <button> membuat tombol yang bisa diklik. id="clickBtn" digunakan oleh JS untuk mendeteksi klik -->
+      <!-- Tombol klik (ID 'clickBtn' dipakai oleh JavaScript) -->
       <button class="demo-btn" id="clickBtn">Klik Saya!</button>
 
-      <!-- Tag <div> dengan id="output" berfungsi sebagai tempat menampilkan hasil hitungan klik dari JS -->
+      <!-- Kotak hasil hitungan (ID 'output' dipakai oleh JavaScript) -->
       <div id="output">Status: Menunggu klik tombol...</div>
     </div>
     
   </div>
 
-  <!-- Tag <script> menghubungkan file HTML ini dengan file logika JavaScript luar yaitu 'script.js' -->
+  <!-- Panggil file logika JavaScript (script.js) -->
   <script src="script.js"></script>
 </body>
 
-<!-- Tag penutup seluruh dokumen </html> -->
 </html>

@@ -1,23 +1,21 @@
 // ==========================================================================
-// FILE JAVASCRIPT: MENGATUR LOGIKA KODE DAN INTERAKSI HALAMAN WEB
+// KODE JAVASCRIPT: LOGIKA & INTERAKSI WEB (Bikin Web Jadi Hidup)
 // ==========================================================================
 
-// 1. Membuat variabel 'count' untuk menyimpan jumlah klik tombol (dimulai dari angka 0)
+// 1. Tempat menyimpan jumlah hitungan klik (mulai dari angka 0)
 let count = 0;
 
-// 2. Mengambil elemen tombol dari HTML yang memiliki ID 'clickBtn' dan menyimpannya dalam variabel 'button'
+// 2. Ambil tombol dari HTML berdasarkan ID 'clickBtn'
 const button = document.getElementById('clickBtn');
 
-// 3. Mengambil elemen kotak teks dari HTML yang memiliki ID 'output' dan menyimpannya dalam variabel 'output'
+// 3. Ambil kotak tulisan dari HTML berdasarkan ID 'output'
 const output = document.getElementById('output');
 
-// 4. Menambahkan 'EventListener' (pendengar acara/kejadian) pada tombol
-//    Setiap kali pengguna mengklik ('click') tombol tersebut, fungsi di dalam kurung kurawal {} akan dijalankan:
+// 4. Jalankan perintah di bawah setiap kali tombol diklik
 button.addEventListener('click', () => {
-  // a. Menambahkan nilai variabel 'count' sebanyak 1 (count = count + 1)
+  // Tambah hitungan +1 setiap kali diklik
   count++;
 
-  // b. Mengubah teks di dalam elemen 'output' menggunakan template literals (tanda ` `) 
-  //    untuk menampilkan jumlah klik terbaru secara dinamis
+  // Tampilkan pesan baru di kotak output
   output.textContent = `Hebat! Anda telah mengklik tombol ini sebanyak ${count} kali! 🎉`;
 });

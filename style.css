@@ -1,141 +1,141 @@
 /* ==========================================================================
-   FILE CSS: MENGATUR DESAIN, WARNA, DAN TATA LETAK (LAYOUT) HALAMAN WEB
+   KODE CSS: MENGATUR TAMPILAN & GAYA (Bikin Web Jadi Cantik)
    ========================================================================== */
 
-/* :root digunakan untuk menyimpan variabel warna/nilai agar mudah diubah di satu tempat */
+/* :root = Tempat menyimpan pilihan warna utama agar gampang dipakai berulang kali */
 :root {
-  --bg-color: #0f172a;      /* Warna latar belakang utama halaman (mode gelap/dark theme) */
-  --card-bg: #1e293b;       /* Warna latar belakang untuk kartu/kontainer */
-  --accent-html: #e34c26;   /* Warna khas untuk materi HTML (oranye) */
-  --accent-css: #264de4;    /* Warna khas untuk materi CSS (biru) */
-  --accent-js: #f7df1e;     /* Warna khas untuk materi JavaScript (kuning) */
-  --text-main: #f8fafc;     /* Warna teks utama (putih terang) */
-  --text-muted: #94a3b8;    /* Warna teks sekunder (abu-abu pudar) */
+  --bg-color: #0f172a;      /* Warna background utama (gelap) */
+  --card-bg: #1e293b;       /* Warna latar belakang kotak/kartu */
+  --accent-html: #e34c26;   /* Warna khas HTML (oranye) */
+  --accent-css: #264de4;    /* Warna khas CSS (biru) */
+  --accent-js: #f7df1e;     /* Warna khas JavaScript (kuning) */
+  --text-main: #f8fafc;     /* Warna tulisan utama (putih) */
+  --text-muted: #94a3b8;    /* Warna tulisan sekunder (abu-abu) */
 }
 
-/* Tanda bintang (*) artinya memilih semua elemen HTML pada halaman (Reset CSS dasar) */
+/* * = Aturan dasar untuk SEMUA elemen di dalam web */
 * {
-  box-sizing: border-box; /* Memastikan padding dan border tidak menambah total ukuran lebar/tinggi elemen */
-  margin: 0;              /* Menghapus jarak luar (margin) bawaan browser */
-  padding: 0;             /* Menghapus jarak dalam (padding) bawaan browser */
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Mengatur jenis huruf (font) seluruh halaman */
+  box-sizing: border-box; /* Ukuran kotak dihitung rapi (termasuk jarak dalam & garis tepi) */
+  margin: 0;              /* Hapus jarak luar bawaan browser */
+  padding: 0;             /* Hapus jarak dalam bawaan browser */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Jenis gaya tulisan */
 }
 
-/* Mengatur gaya untuk elemen <body> (seluruh area tampilan utama halaman web) */
+/* body = Mengatur tampilan seluruh layar halaman web */
 body {
-  background-color: var(--bg-color); /* Memberikan warna latar dari variabel --bg-color */
-  color: var(--text-main);           /* Memberikan warna teks utama dari variabel --text-main */
-  line-height: 1.6;                  /* Mengatur jarak (ketinggian) antar baris kalimat agar nyaman dibaca */
-  padding: 2rem 1rem;                /* Jarak dalam halaman (2rem atas-bawah, 1rem kiri-kanan) */
+  background-color: var(--bg-color); /* Warna latar belakang layar */
+  color: var(--text-main);           /* Warna utama tulisan */
+  line-height: 1.6;                  /* Jarak antar baris kalimat agar lega dibaca */
+  padding: 2rem 1rem;                /* Jarak dalam dari pinggir layar */
 }
 
-/* Class .container berfungsi sebagai pembungkus konten agar rapi di tengah layar */
+/* .container = Pembungkus di tengah layar agar tulisan tidak terlalu melebar */
 .container {
-  max-width: 900px; /* Lebar maksimal area konten adalah 900 piksel */
-  margin: 0 auto;   /* margin: 0 auto membuat kontainer berada tepat di tengah layar */
+  max-width: 900px; /* Lebar paling maksimal 900px */
+  margin: 0 auto;   /* Posisikan otomatis tepat di tengah layar */
 }
 
-/* Mengatur bagian pembuka/header di atas halaman */
+/* header = Bagian judul paling atas */
 header {
-  text-align: center;  /* Mengatur posisi teks di dalam header agar rata tengah */
-  margin-bottom: 3rem; /* Memberikan jarak bawah sebesar 3rem menuju elemen berikutnya */
+  text-align: center;  /* Tulisan dibuat rata tengah */
+  margin-bottom: 3rem; /* Jarak ke bagian di bawahnya */
 }
 
-/* Mengatur gaya judul utama <h1> yang ada di dalam header */
+/* header h1 = Judul paling besar */
 header h1 {
-  font-size: 2.5rem;                     /* Ukuran huruf judul utama (2.5 kali dari standar) */
-  margin-bottom: 0.5rem;                /* Jarak bawah teks judul */
-  background: linear-gradient(135deg, #38bdf8, #818cf8); /* Memberikan warna gradasi (biru muda ke ungu) */
-  -webkit-background-clip: text;        /* Memotong latar belakang agar hanya mengikuti bentuk teks */
-  -webkit-text-fill-color: transparent; /* Membuat warna isi teks transparan agar warna gradasi terlihat */
+  font-size: 2.5rem;                     /* Ukuran tulisan besar */
+  margin-bottom: 0.5rem;                /* Jarak bawah ke deskripsi */
+  background: linear-gradient(135deg, #38bdf8, #818cf8); /* Warna gradasi cantik */
+  -webkit-background-clip: text;        /* Potong warna gradasi mengikuti bentuk huruf */
+  -webkit-text-fill-color: transparent; /* Transparankan huruf agar warna gradasinya kelihatan */
 }
 
-/* Mengatur gaya teks paragraf deskripsi yang ada di dalam header */
+/* header p = Sub-judul / deskripsi di bawah judul besar */
 header p {
-  color: var(--text-muted); /* Warna teks abu-abu pudar */
-  font-size: 1.1rem;        /* Ukuran font sedikit lebih besar dari teks normal */
+  color: var(--text-muted); /* Warna abu-abu pudar */
+  font-size: 1.1rem;        /* Ukuran tulisan sedikit lebih besar */
 }
 
-/* Mengatur tata letak kumpulan kartu menggunakan fitur CSS Grid (Tampilan Responsif) */
+/* .cards-grid = Pembungkus kartu agar tersusun rapi samping-sampingan */
 .cards-grid {
-  display: grid;                                          /* Mengubah cara penyusunan elemen menjadi Grid (kolom & baris) */
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Kolom otomatis menyesuaikan lebar layar (min: 260px) */
-  gap: 1.5rem;                                           /* Jarak pemisah antar kartu */
-  margin-bottom: 3rem;                                   /* Jarak bawah grid ke bagian berikutnya */
+  display: grid;                                          /* Susun dalam bentuk petak/grid */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Otomatis menyesuaikan layar HP & Laptop */
+  gap: 1.5rem;                                           /* Jarak antar kartu */
+  margin-bottom: 3rem;                                   /* Jarak ke bagian di bawahnya */
 }
 
-/* Mengatur bentuk dan tampilan dasar untuk setiap elemen kartu (.card) */
+/* .card = Bentuk kotak kartu */
 .card {
-  background-color: var(--card-bg);             /* Warna latar belakang kartu */
-  border-radius: 12px;                          /* Membuat setiap sudut kartu menjadi melengkung */
-  padding: 1.5rem;                              /* Jarak dalam dari pinggiran kartu ke konten di dalamnya */
-  border: 1px solid #334155;                    /* Garis tepi tipis berwarna abu-abu gelap */
-  transition: transform 0.2s, box-shadow 0.2s; /* Memberikan animasi halus saat kartu disentuh kursor */
+  background-color: var(--card-bg);             /* Warna latar kartu */
+  border-radius: 12px;                          /* Bikin sudut kotak jadi melengkung halus */
+  padding: 1.5rem;                              /* Jarak dalam dari pinggiran kartu ke isi teks */
+  border: 1px solid #334155;                    /* Garis tepi tipis */
+  transition: transform 0.2s, box-shadow 0.2s; /* Efek gerakan halus saat kursor mengarah ke kartu */
 }
 
-/* Efek visual ketika kursor mouse diarahkan ke atas kartu (hover) */
+/* .card:hover = Efek saat kursor mouse diarahkan ke kartu */
 .card:hover {
-  transform: translateY(-5px);               /* Mengangkat posisi kartu ke atas sejauh 5 piksel */
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Memberikan efek bayangan lembut agar tampak melayang */
+  transform: translateY(-5px);               /* Kartu sedikit terangkat ke atas */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3); /* Munculkan bayangan melayang */
 }
 
-/* Memberikan garis aksen warna khusus di bagian atas setiap jenis kartu */
+/* Garis warna unik di bagian atas setiap kartu */
 .card.html {
-  border-top: 4px solid var(--accent-html); /* Garis atas 4px warna oranye untuk kartu HTML */
+  border-top: 4px solid var(--accent-html); /* Garis atas warna oranye (HTML) */
 }
 
 .card.css {
-  border-top: 4px solid var(--accent-css);  /* Garis atas 4px warna biru untuk kartu CSS */
+  border-top: 4px solid var(--accent-css);  /* Garis atas warna biru (CSS) */
 }
 
 .card.js {
-  border-top: 4px solid var(--accent-js);   /* Garis atas 4px warna kuning untuk kartu JavaScript */
+  border-top: 4px solid var(--accent-js);   /* Garis atas warna kuning (JS) */
 }
 
-/* Mengatur judul <h2> di dalam setiap kartu */
+/* .card h2 = Judul di dalam kartu */
 .card h2 {
-  margin-bottom: 0.8rem; /* Jarak bawah judul kartu ke teks di bawahnya */
+  margin-bottom: 0.8rem; /* Jarak ke tulisan di bawahnya */
 }
 
-/* Mengatur gaya seksi/area interaktif (Latihan JavaScript) */
+/* .interactive-section = Kotak area latihan */
 .interactive-section {
-  background-color: var(--card-bg); /* Warna latar belakang seksi interaktif */
-  border-radius: 12px;              /* Lengkungan sudut seksi */
-  padding: 2rem;                    /* Jarak dalam seksi */
-  border: 1px solid #334155;        /* Garis tepi seksi */
+  background-color: var(--card-bg); /* Warna latar belakang */
+  border-radius: 12px;              /* Sudut melengkung */
+  padding: 2rem;                    /* Jarak dalam */
+  border: 1px solid #334155;        /* Garis tepi */
 }
 
-/* Mengatur judul <h2> pada seksi interaktif */
+/* .interactive-section h2 = Judul latihan */
 .interactive-section h2 {
-  margin-bottom: 1rem; /* Jarak bawah judul */
-  color: #38bdf8;      /* Warna judul biru muda terang */
+  margin-bottom: 1rem; /* Jarak ke bawah */
+  color: #38bdf8;      /* Warna teks biru terang */
 }
 
-/* Mengatur gaya untuk tombol interaktif (.demo-btn) */
+/* .demo-btn = Desain tombol klik */
 .demo-btn {
-  background: linear-gradient(135deg, #38bdf8, #3b82f6); /* Latar belakang tombol bergradasi biru */
-  color: white;                    /* Warna teks tombol (putih) */
-  border: none;                    /* Menghapus garis batas bawaan tombol */
-  padding: 0.8rem 1.5rem;          /* Jarak dalam tombol (atas-bawah 0.8rem, kiri-kanan 1.5rem) */
-  font-size: 1rem;                 /* Ukuran huruf tombol */
-  font-weight: bold;               /* Mempertebal huruf tombol */
-  border-radius: 8px;              /* Lengkungan sudut tombol */
-  cursor: pointer;                 /* Mengubah bentuk kursor menjadi ikon tangan/penunjuk saat di atas tombol */
-  transition: opacity 0.2s;        /* Animasi transisi keburaman yang halus */
-  margin-top: 1rem;                /* Jarak atas dari paragraf ke tombol */
+  background: linear-gradient(135deg, #38bdf8, #3b82f6); /* Warna tombol gradasi biru */
+  color: white;                    /* Warna tulisan tombol (putih) */
+  border: none;                    /* Hapus garis pinggir bawaan tombol */
+  padding: 0.8rem 1.5rem;          /* Ukuran dalam tombol (atas-bawah & kiri-kanan) */
+  font-size: 1rem;                 /* Ukuran huruf */
+  font-weight: bold;               /* Tulisan tebal */
+  border-radius: 8px;              /* Sudut tombol melengkung */
+  cursor: pointer;                 /* Ubah kursor jadi ikon tangan penunjuk saat di atas tombol */
+  transition: opacity 0.2s;        /* Animasi warna saat disentuh kursor */
+  margin-top: 1rem;                /* Jarak ke atas */
 }
 
-/* Efek saat tombol di-hover kursor */
+/* .demo-btn:hover = Saat tombol disentuh kursor */
 .demo-btn:hover {
-  opacity: 0.9; /* Sedikit mengurangi keburaman warna tombol saat disasar kursor */
+  opacity: 0.9; /* Tombol sedikit redup menandakan sedang disentuh */
 }
 
-/* Mengatur area kotak hasil (output) dengan selector ID (#output) */
+/* #output = Kotak hijau tempat menampilkan hasil klik tombol */
 #output {
-  margin-top: 1.5rem;        /* Jarak atas kotak output dari tombol */
-  padding: 1rem;             /* Jarak dalam kotak output */
-  background-color: #090d16; /* Warna latar belakang kotak output (sangat gelap) */
-  border-radius: 8px;        /* Lengkungan sudut kotak output */
-  font-family: monospace;    /* Mengubah font menjadi font bergaya program/terminal */
-  color: #4ade80;            /* Warna teks hijau terang khas layar terminal */
+  margin-top: 1.5rem;        /* Jarak ke atas dari tombol */
+  padding: 1rem;             /* Jarak dalam kotak */
+  background-color: #090d16; /* Warna latar belakang hitam/gelap */
+  border-radius: 8px;        /* Sudut melengkung */
+  font-family: monospace;    /* Font gaya terminal/komputer */
+  color: #4ade80;            /* Warna teks hijau terang */
 }
